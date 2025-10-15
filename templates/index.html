@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Templates — Unified AI{% endblock %}
+{% block content %}
+  <fluent-card style="display:block;padding:16px;margin-top:16px;">
+    <h3 style="margin-top:0;">Find Templates</h3>
+    <form method="get" style="display:grid;grid-template-columns:1fr 200px 200px auto;gap:12px;align-items:end;">
+      <fluent-text-field name="q" value="{{ q }}" placeholder="Search title, description, tags, course, professor">Search</fluent-text-field>
+      <fluent-select name="course">
+        <fluent-option value="">All Courses</fluent-option>
+        {% for c in courses %}
+          <fluent-option value="{{ c }}" {% if course==c %}selected{% endif %}>{{ c }}</fluent-option>
+        {% endfor %}
+      </fluent-select>
+      <fluent-select name="professor">
+        <fluent-option value="">All Professors</fluent-option>
+        {% for p in professors %}
+          <fluent-option value="{{ p }}" {% if professor==p %}selected{% endif %}>{{ p }}</fluent-option>
+        {% endfor %}
+      </fluent-select>
+      <fluent-button appearance="accent" type="submit">Apply</fluent-button>
+    </form>
+  </fluent-card>
+
+  <div class="grid" style="margin-top:16px;">
+    {% for t in items %}
+      <fluent-card class="tile">
+        <div class="tile-head">
+          <div>
+            <h4 style="margin:0;">{{ t['title'] }}</h4>
+            <div class="muted">{{ t['courseCode'] }} • {{ t['professor'] }} • {{ t['delivery'] }}</div>
+          </div>
+          {% if t['policyRelated'] %}<span class="badge">Policy</span>{% endif %}
+        </div>
+        <p>{{ t['description'] }}</p>
+        <div class="tags">
+          {% for tag in t['tags'].split(',') if tag %}
+            <span class="tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        <div style="margin-top:8px;">
+          <a href="{{ url_for('template_detail', tid=t['id']) }}">Details</a>
+        </div>
+      </fluent-card>
+    {% else %}
+      <div class="muted">No templates match your filters.</div>
+    {% endfor %}
+  </div>
+{% endblock %}
+

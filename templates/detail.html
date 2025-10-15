@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ t['title'] }} — Unified AI{% endblock %}
+{% block content %}
+  <fluent-card style="display:block;padding:16px;margin-top:16px;">
+    <a href="{{ url_for('index') }}">← Back</a>
+    <h2 style="margin-top:8px;">{{ t['title'] }}</h2>
+    <div class="muted">{{ t['courseCode'] }} • {{ t['professor'] }} • {{ t['delivery'] }}</div>
+    {% if t['policyRelated'] %}<div class="badge" style="margin-top:8px;">Policy</div>{% endif %}
+    <p style="margin-top:12px;">{{ t['description'] }}</p>
+    <div class="tags" style="margin-top:8px;">
+      {% for tag in t['tags'].split(',') if tag %}
+        <span class="tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    <div style="margin-top:16px;">
+      <fluent-button appearance="accent" onclick="window.open('{{ t['link'] }}', '_blank')">Open Template</fluent-button>
+    </div>
+  </fluent-card>
+{% endblock %}
+
